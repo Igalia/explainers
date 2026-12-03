@@ -25,6 +25,10 @@ This is a repo that may contain explainers from [Igalia](https://www.igalia.com)
 
 * [Force spelling and grammar markers in automation](/force-spelling-grammar-markers/README.md)
 
+## Payment Request
+
+* [Payment Request automation](/payment-request-automation/README.md)
+
 ## Locale preferences
 
 * [Locale-related user preferences](/user-locale-preferences/README.md)
