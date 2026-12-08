@@ -126,7 +126,7 @@ session is required) and they do not add any capability to page content. No read
 
 The underlying request and design grew out of [wpt#30863](https://github.com/web-platform-tests/wpt/issues/30863) and a [Chromium-tracker request for WPT infrastructure](https://issues.chromium.org/issues/40288147) for these features. Consensus is being sought from Chromium and WebKit under [RFC 226](https://github.com/web-platform-tests/rfcs/blob/main/rfcs/tentative_testdriver_methods.md), documented in wpt#30863 and this explainer. This document exists to aid in seeking consensus.
 
-- **Chromium**: No position yet on this proposal.
+- **Chromium**: [Implemented](https://chromium-review.googlesource.com/c/chromium/src/+/8359795) as experimental CDP commands `DOM.setTextMarker` / `DOM.clearTextMarkers`.
 - **WebKit**: ships the pseudo-elements and internal marker forcing. No position yet on this proposal.
 - **Gecko**: ships the decoration values but not the pseudo-elements([mozilla/standards-positions#470](https://github.com/mozilla/standards-positions/issues/470) is open without a stated position). No position yet on this proposal.
 
@@ -136,7 +136,7 @@ The underlying request and design grew out of [wpt#30863](https://github.com/web
 
 ## Future Work
 
-- **Specification**: tentative testdriver methods first using RFC 226 with tests marked `.tentative` and methods that assert that status with this explainer as the statement of intent. The intended eventual home is HTML in the form of an extension command defined alongside 6.8.5 where the checkable text is enumerated.
+- **Specification**: tentative testdriver methods first using RFC 226 with tests marked `.tentative` and methods that assert that status with this explainer as the statement of intent. The proposed home is WebDriver BiDi ([w3c/webdriver-bidi#1162](https://github.com/w3c/webdriver-bidi/issues/1162)). An extension command in HTML, defined alongside 6.8.5 where the checkable text is enumerated, is an alternative.
 
 - **Marker readback** (`get_text_markers` → `[{start, end, type}]`) would make the real checker decisions assertible with no rendering dependency. This could be the path to testing for `SpellCheckCustomDictionary`.
 - **Mock dictionary** ([alternative 2](#alternatives-considered)): only if end-to-end real-pipeline coverage proves necessary.
