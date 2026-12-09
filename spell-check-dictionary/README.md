@@ -23,6 +23,9 @@
   - [5. DOM subtree scoped](#5-dom-subtree-scoped)
 - [Accessibility, Internationalization, Privacy & Security](#accessibility-internationalization-privacy--security)
 - [Relationship to Other Tools & APIs](#relationship-to-other-tools--apis)
+  - [Built-in AI APIs (Proofreader)](#built-in-ai-apis-proofreader)
+  - [Browser Extensions (Grammarly)](#browser-extensions-grammarly)
+  - [Callback-based spell check providers](#callback-based-spell-check-providers)
 - [Stakeholder Feedback / Opposition](#stakeholder-feedback--opposition)
 - [Future Work](#future-work)
 - [References & Acknowledgements](#references--acknowledgements)
@@ -285,6 +288,18 @@ The [Proofreader API](https://github.com/webmachinelearning/proofreader-api) exp
 
 ### Browser Extensions (Grammarly)
 Writing-assistant extensions such as *Grammarly* and *LanguageTool* run their own checking engine, independently of the browser's built-in spellchecker. Because this API layers onto the *built-in* spellchecker, it should not have automatic effect on these extensions: an extension neither consults nor is bound by the page's custom dictionary, and keeps using its own per-user vocabulary.
+
+### Callback-based spell check providers
+
+A different approach lets a page *act as* the spell checker rather than adjust the browser's. At the time of writing, Gecko has an experimental prototype ([bug 2101599](https://bugzilla.mozilla.org/show_bug.cgi?id=2101599), behind a pref): the page registers a callback that receives batches of words from editable text and returns a verdict for each, `"correct"`, `"misspelled"` or `"default"`. Words the page leaves at `"default"` keep the browser's result.
+
+This addresses a real gap that this API does not. Languages with rich inflection and compounding, such as Finnish, can't be covered by a list of words. Where a browser has no good checker for a language, a page-supplied checker is a reasonable answer. We see that as a separate problem from the one this API solves, for a few reasons:
+
+- **Different operations.** This API adds vocabulary to the browser's checker: a page can only *exempt* words. A provider decides the verdict itself, including marking words the browser accepts.
+- **Different properties.** This API is write-only. No page script runs while checking. It exposes nothing to read back, and cannot add markers or override words the user added to their own dictionary. A provider needs page script for every batch. As prototyped, its verdicts also replace the browser's result for the words it handles, so it would need its own answers on how far that should reach.
+- **Different design questions.** A provider needs answers on how text is split into words for languages without spaces, how long markers wait for a slow page or one that never answers, how suggestions work for words the page marks misspelled, and whether the user can tell which markers came from the page. As prototyped, being called at all also reveals whether the user has spell checking turned on. None of these questions arise for a word list.
+
+The two approaches are not mutually exclusive. A site could use `addWords()` for its vocabulary and a provider for a language the browser doesn't support, and shipping this API doesn't preclude a provider later. We'd rather keep this API small and safe for the common case of product names, jargon and proper nouns, and leave a provider to be considered as a separate proposal.
 
 ## Stakeholder Feedback / Opposition
 
