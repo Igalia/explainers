@@ -4,19 +4,19 @@
 
 Chrome currently throws a `SecurityError` from `new Worker()` and `new SharedWorker()` when the script URL fails the cross-origin check.
 
-With this feature enabled, Chrome follows the [HTML](https://html.spec.whatwg.org/#dom-worker) and [Fetch](https://fetch.spec.whatwg.org/#fetching) specs as [resolved in the WHATWG](https://github.com/whatwg/html/issues/337), like Firefox and Safari:
+With this feature enabled, Chrome follows the HTML and Fetch specs as resolved in the WHATWG, like Firefox and Safari:
 
 - The constructor doesn't throw. It returns a worker object.
 - An `error` event is dispatched at the worker object asynchronously.
 - An error message with the script URL and the creator's origin is logged in the DevTools console.
 
-Common cases where the check fails:
+The cross-origin check fails, for example, when:
 
-- A worker script on a different origin, e.g. `new Worker('https://other.example/worker.js')`.
-- A dedicated worker created in an opaque-origin context, such as a sandboxed iframe without `allow-same-origin`, or a `data:` URL document.
-- A URL with a scheme that can't be fetched, e.g. `chrome://` or `edge://`.
+- the script URL has a different origin from the page, e.g. `new Worker('https://other.example/worker.js')`.
+- a dedicated worker is created in an opaque-origin context, such as a sandboxed iframe without `allow-same-origin` or a `data:` URL document.
+- the script URL has a scheme that can't be fetched, e.g. `chrome://` or `edge://`.
 
-Other errors thrown from the constructor don't change. As the spec defines, an invalid URL still throws a `SyntaxError`. `new SharedWorker()` in an opaque-origin context also still throws a `SecurityError`. This case isn't affected by this feature.
+Other errors thrown from the constructor don't change. As the spec defines, an invalid URL still throws a `SyntaxError`. `new SharedWorker()` in an opaque-origin context also still throws a `SecurityError`, because this feature doesn't cover that case.
 
 ## How to enable
 
@@ -81,3 +81,11 @@ Notes:
 ## Feedback
 
 Please report problems or feedback on the tracking bug: https://crbug.com/40676421
+
+## References
+
+- HTML spec: https://html.spec.whatwg.org/#dom-worker
+- Fetch spec: https://fetch.spec.whatwg.org/#fetching
+- WHATWG issue resolution: https://github.com/whatwg/html/issues/337
+- ChromeStatus: https://chromestatus.com/feature/5174660823121920
+- Web Platform Tests: [workers/Worker_cross_origin_security_err.htm](https://wpt.fyi/results/workers/Worker_cross_origin_security_err.htm), [workers/constructors/Worker/same-origin.html](https://wpt.fyi/results/workers/constructors/Worker/same-origin.html), [workers/constructors/SharedWorker/same-origin.html](https://wpt.fyi/results/workers/constructors/SharedWorker/same-origin.html)
