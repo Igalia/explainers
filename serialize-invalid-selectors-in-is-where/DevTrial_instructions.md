@@ -1,4 +1,4 @@
-# Dev trial: Serialize invalid selectors in forgiving selector lists
+# DevTrial instructions: Serialize invalid selectors in forgiving selector lists
 
 ## Summary
 
